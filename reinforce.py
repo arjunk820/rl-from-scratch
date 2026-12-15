@@ -58,7 +58,12 @@ def discounted_returns(rewards: list[float], gamma: float) -> list[float]:
     """
     # TODO 3: walk backwards through the rewards, keeping a running total.
     # (This is the Bellman idea: today's value = reward now + discounted value of what comes next.)
-    raise NotImplementedError
+    g = 0.0
+    scores = []
+    for r in reversed(rewards):
+        g = (r + gamma * g)
+        scores.append(g)
+    return scores[::-1]
 
 
 def main():

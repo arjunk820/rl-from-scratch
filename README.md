@@ -11,7 +11,7 @@ conda activate rl
 pip install -r requirements.txt
 ```
 
-Use `python`, not `python3`, after activating, so you get the env's Python.
+Use `python` after activating the env.
 
 ## Roadmap
 
