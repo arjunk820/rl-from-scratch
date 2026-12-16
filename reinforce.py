@@ -54,7 +54,10 @@ class Policy(nn.Module):
         """Return (action as a python int, log-probability of that action as a tensor)."""
         # TODO 2: turn the logits into a probability distribution and roll the dice.
         # Hint: dist = Categorical(logits=...); action = dist.sample(); dist.log_prob(action)
-        raise NotImplementedError
+        logits = self.forward(obs)
+        dist = Categorical(logits=logits)
+        roll = dist.sample()
+        return roll.item(), dist.log_prob(roll)
 
 
 def discounted_returns(rewards: list[float], gamma: float) -> list[float]:
