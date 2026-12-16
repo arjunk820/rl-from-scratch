@@ -39,7 +39,13 @@ class Policy(nn.Module):
         # TODO 1: build a small MLP that maps obs_dim -> hidden -> hidden -> n_actions.
         # Hint: nn.Sequential with nn.Linear layers and nn.Tanh() between them.
         # The last layer has NO activation: its outputs are raw scores (logits).
-        self.net = None
+        
+        stepOne = nn.Linear(obs_dim, hidden)
+        stepTwo = nn.Tanh()
+        stepThree = nn.Linear(hidden, hidden)
+        stepFour = nn.Tanh()
+        stepFive = nn.Linear(hidden, n_actions)
+        self.net = nn.Sequential(stepOne, stepTwo, stepThree, stepFour, stepFive)
 
     def forward(self, obs: torch.Tensor) -> torch.Tensor:
         return self.net(obs)
