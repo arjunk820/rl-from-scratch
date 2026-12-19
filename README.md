@@ -31,4 +31,4 @@ Use `python` after activating the environment.
 
 | Date | What I changed | Result |
 | --- | --- | --- |
-| 2026-12-18 | First REINFORCE run with learning rate 1e-3, γ = 0.99, seed 0, 500 episodes and per-episode normalization of reward-to-go | The average return over the last 50 episodes was 24 at episode 20. It peaked at 467 at episode 380, fell to 257 at episode 480 and ended at 375. The 20-episode average reached 500 around episode 420. It dropped twice, from about 320 to about 130 around episode 180 and from 500 to about 185 around episode 450. |
+| 2026-12-18 | First REINFORCE run with learning rate 1e-3, γ = 0.99, seed 0, 500 episodes and per-episode normalization of reward-to-go | The average return over the last 50 episodes was 24 at episode 20. It peaked at 467 at episode 380, fell to 257 at episode 480 and ended at 375. The first 500-step episode was episode 132. The 20-episode average reached 500 at episode 418. It dropped twice, from 330 at episode 151 to 126 at episode 178, and from 500 at episode 418 to 182 at episode 452. |
