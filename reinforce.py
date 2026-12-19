@@ -36,9 +36,6 @@ class Policy(nn.Module):
 
     def __init__(self, obs_dim: int, n_actions: int, hidden: int = 64):
         super().__init__()
-        # TODO 1: build a small MLP that maps obs_dim -> hidden -> hidden -> n_actions.
-        # Hint: nn.Sequential with nn.Linear layers and nn.Tanh() between them.
-        # The last layer has NO activation: its outputs are raw scores (logits).
         
         stepOne = nn.Linear(obs_dim, hidden)
         stepTwo = nn.Tanh()
@@ -52,8 +49,6 @@ class Policy(nn.Module):
 
     def act(self, obs: torch.Tensor):
         """Return (action as a python int, log-probability of that action as a tensor)."""
-        # TODO 2: turn the logits into a probability distribution and roll the dice.
-        # Hint: dist = Categorical(logits=...); action = dist.sample(); dist.log_prob(action)
         logits = self.forward(obs)
         dist = Categorical(logits=logits)
         roll = dist.sample()
@@ -62,11 +57,8 @@ class Policy(nn.Module):
 
 def discounted_returns(rewards: list[float], gamma: float) -> list[float]:
     """Return-to-go for every step: G_t = r_t + gamma * G_{t+1}.
-
-    Example: rewards [1, 1, 1] with gamma 0.5 -> [1.75, 1.5, 1.0]
     """
-    # TODO 3: walk backwards through the rewards, keeping a running total.
-    # (This is the Bellman idea: today's value = reward now + discounted value of what comes next.)
+    # Bellman idea: today's value = reward now + discounted value of what comes next
     g = 0.0
     scores = []
     for r in reversed(rewards):
@@ -109,7 +101,10 @@ def main():
         # TODO 4: the policy gradient loss. We want to INCREASE sum(log_prob * return),
         # and optimizers minimize, so flip the sign.
         # Hint: torch.stack(log_probs) gives you a 1-D tensor.
-        loss = None
+        
+        log_probs_tensor = torch.stack(log_probs)
+        loss = (log_probs_tensor * returns).sum()
+        loss = -1 * loss
 
         optimizer.zero_grad()
         loss.backward()
