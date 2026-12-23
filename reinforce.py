@@ -82,7 +82,7 @@ def main():
     history = []
     for episode in range(args.episodes):
         # --- 1. Play one episode (collect a trajectory) ---
-        obs, _ = env.reset(seed=args.seed + episode)
+        obs, _ = env.reset(seed=args.seed * 10000 + episode)
         log_probs, rewards = [], []
         done = False
         while not done:
