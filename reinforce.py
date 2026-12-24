@@ -55,11 +55,13 @@ class Policy(nn.Module):
         return roll.item(), dist.log_prob(roll)
 
 
-def discounted_returns(rewards: list[float], gamma: float) -> list[float]:
+def discounted_returns(rewards: list[float], gamma: float, after_end: float = 0.0) -> list[float]:
     """Return-to-go for every step: G_t = r_t + gamma * G_{t+1}.
+
+    after_end is the return expected after the last step: 0 if the pole fell.
     """
     # Bellman idea: today's value = reward now + discounted value of what comes next
-    g = 0.0
+    g = after_end
     scores = []
     for r in reversed(rewards):
         g = (r + gamma * g)
